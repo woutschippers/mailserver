@@ -78,3 +78,32 @@ The project included positive and negative security tests covering:
 This project strengthened my understanding of how security requirements translate into technical controls, operational processes and measurable validation results.
 
 It also demonstrated that implementing security controls is only one part of information security. Maintaining their effectiveness, validating recovery capabilities and understanding residual risks are equally important.
+
+
+## Final Operational Validation
+
+Validation performed on 30 December 2026.
+
+| Control | Observed result | Status |
+|---|---|---|
+| Core services | All six checked services active | PASS |
+| Postfix instance | Active | PASS |
+| Dovecot configuration | Valid | PASS |
+| Rspamd configuration | Valid | PASS |
+| Unbound configuration | Valid | PASS |
+| Monitoring | 44/44 healthy checks | PASS |
+| Daily backup | Successful execution | PASS |
+| Mail queue | Empty | PASS |
+| Failed systemd units | 0 | PASS |
+| DNSSEC validation | Authenticated Data (AD) flag | PASS |
+| Outbound SMTP DANE policy | Configured | PASS |
+| DMARC policy | p=reject | PASS |
+
+### External Assessment
+
+- Internet.nl email security score: 100%.
+- Listed in the Internet.nl Email Hall of Fame.
+
+These results represent a point-in-time operational validation
+and do not constitute a comprehensive penetration test or
+guarantee of continued availability or security.
