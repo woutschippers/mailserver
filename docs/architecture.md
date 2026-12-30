@@ -17,26 +17,38 @@ flowchart TD
     subgraph VPS[Hetzner Cloud - Ubuntu Server]
         Firewall[UFW Firewall]
         Postfix[Postfix - SMTP]
-        Dovecot[Dovecot - IMAP and LMTP]
+        Dovecot[Dovecot - IMAP / LMTP / Authentication]
         Rspamd[Rspamd - Spam Filtering and DKIM]
         Redis[(Redis)]
-        Unbound[Unbound - DNS Resolver]
+        Unbound[Unbound - DNSSEC Resolver]
         Maildir[(Maildir Storage)]
         Certbot[Certbot]
-        Monitoring[Monitoring Services]
+        Fail2ban[Fail2ban]
+        Monitoring[Python Monitoring - 44 Checks]
         Restic[Restic]
+        Data[Configuration and Application Data]
 
-        Firewall --> Postfix
-        Firewall --> Dovecot
+        Firewall <-->|SMTP 25 / 587| Postfix
+        Firewall <-->|IMAPS 993| Dovecot
         Postfix <-->|Milter| Rspamd
+        Postfix -->|LMTP / SASL| Dovecot
         Rspamd --> Redis
         Rspamd --> Unbound
         Postfix --> Unbound
-        Postfix -->|LMTP| Dovecot
         Dovecot <--> Maildir
+
         Certbot -->|TLS Certificates| Postfix
         Certbot -->|TLS Certificates| Dovecot
+        Fail2ban -.->|Temporary IP bans - netfilter| Firewall
+
         Maildir --> Restic
+        Data --> Restic
+
+        Monitoring -.-> Postfix
+        Monitoring -.-> Dovecot
+        Monitoring -.-> Rspamd
+        Monitoring -.-> Redis
+        Monitoring -.-> Unbound
     end
 
     Internet <-->|SMTP 25| Firewall
@@ -44,7 +56,7 @@ flowchart TD
     Internet -.->|MX and Security Records| DNS
     Certbot -.->|ACME DNS-01| DNS
     Restic -->|Encrypted Backups| B2[(Backblaze B2)]
-    Monitoring -->|Heartbeat and Alerts| HC[Healthchecks.io]
+    Monitoring -->|Heartbeat| HC[Healthchecks.io]
 ```
 
 ## 3. Infrastructure Components
