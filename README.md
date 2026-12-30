@@ -62,6 +62,10 @@ Detailed technical documentation will cover:
 
 ## Security Assessment
 
-The 100% Internet.nl score demonstrates compliance with the modern internet standards assessed by its email security test. It does not imply that the infrastructure is free from vulnerabilities or operational risks.
+- Internet.nl email security score: **100%**
+- Assessment date: 30 December 2026
+- Listed in the Internet.nl Email Hall of Fame.
+
+[View the official Internet.nl test results](https://internet.nl/mail/woutschippers.nl/2153864/)
 
 
